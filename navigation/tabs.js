@@ -159,7 +159,8 @@ class Tabs extends Component {
             elevation: 5,
             backgroundColor: COLORS.white,
             borderTopColor: "transparent",
-            height: 50,
+            // No fixed height: the tab bar adds the bottom safe-area inset
+            // (Android nav bar / gesture area) to its default height itself.
           },
           tabBarShowLabel: false,
           //unmountOnBlur: true

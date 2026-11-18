@@ -241,8 +241,7 @@ class ProfilePage extends Component {
         >
           <TouchableOpacity
             style={{
-              height: '80%',
-              marginTop: 'auto',
+              flex: 1,
               backgroundColor: 'rgba(0,0,0,0.3)'
             }}
             onPress={() => this.setState({ modalVisible: false })}
@@ -250,8 +249,9 @@ class ProfilePage extends Component {
           </TouchableOpacity>
           <View
             style={{
-              height: '20%',
+              minHeight: '20%',
               paddingTop: 20,
+              paddingBottom: insets ? insets.bottom : 0,
               backgroundColor: COLORS.white,
               alignItems: 'center'
             }}>
