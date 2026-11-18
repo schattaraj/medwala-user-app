@@ -176,6 +176,7 @@ class CartPage extends Component {
             modalVisible: true,
           })
           this.getAllQuotationSubmitted();
+          if (this.props.refreshCartCount) this.props.refreshCartCount();
         }
         else {
           alert(responseJson)
@@ -225,6 +226,7 @@ class CartPage extends Component {
           image: 'https://medwala.in/app_medwala/v1/appImages/medwalalogo.png',
           currency: 'INR',
           key: icons.RazorpayAPIkey, // Your api key
+          // key: icons.RazorpayTestAPIkey,
           amount: (Number(item.shopamount) + Number(item.delivery_charge) + Number(item.platform_fee)) * 100,
           name: 'Medwala',
           order_id: orderId, // 👈 Required for signature verification
@@ -263,6 +265,7 @@ class CartPage extends Component {
                   modalVisible: true,
                 })
                 this.getAllQuotationSubmitted();
+                if (this.props.refreshCartCount) this.props.refreshCartCount();
               }
               else {
                 alert(responseJson)
@@ -360,6 +363,7 @@ class CartPage extends Component {
 
         if (responseJson == 'Success') {
           this.getAllQuotationSubmitted();
+          if (this.props.refreshCartCount) this.props.refreshCartCount();
         }
         else {
           alert(responseJson)

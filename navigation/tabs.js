@@ -366,6 +366,7 @@ class Tabs extends Component {
       {...props}
       skiploginfuction={this.props.skiploginfuction}
       user={this.props.user}
+      refreshCartCount={() => this.getAllQuotationSubmitted()}
     />
   )}
 </Tab.Screen>
