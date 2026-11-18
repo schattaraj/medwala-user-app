@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "324843094357",
+    "project_id": "medwalaindia-9b995",
+    "storage_bucket": "medwalaindia-9b995.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:324843094357:android:8863a9aec6592b470cafdc",
+        "android_client_info": {
+          "package_name": "com.medwalaindia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_JrBY5gxtGLNyecLKlaUeyTvjhGv5uGo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:324843094357:android:251ff4cace3d183a0cafdc",
+        "android_client_info": {
+          "package_name": "com.medwalaindia.partner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_JrBY5gxtGLNyecLKlaUeyTvjhGv5uGo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
