@@ -63,6 +63,7 @@ export default function CustomGooglePlaces({ onPlaceSelect }) {
                     value={query}
                     onChangeText={fetchPredictions}
                     placeholder="Search location"
+                    placeholderTextColor="#888"
                     style={styles.input}
                 />
                 {query.length > 0 && (
