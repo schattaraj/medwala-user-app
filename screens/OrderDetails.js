@@ -47,6 +47,9 @@ class OrderDetails extends Component {
       refreshing: false,
       currentnav: 'summery',
       drop_tracking_url: '',
+      rider_name: '',
+      rider_contact: '',
+      sfx_status: '',
     }
   }
   componentDidMount() {
@@ -80,7 +83,10 @@ class OrderDetails extends Component {
             quotations: responseJson['quotation_images'],
             tracking: responseJson['tracking'],
             quioteItems: responseJson['quioteItems'],
-            drop_tracking_url: responseJson['item']['drop_tracking_url']
+            drop_tracking_url: responseJson['item']['drop_tracking_url'],
+            rider_name: responseJson['item']['rider_name'] || '',
+            rider_contact: responseJson['item']['rider_contact'] || '',
+            sfx_status: responseJson['item']['sfx_status'] || ''
           })
           responseJson['prescription_images'].forEach(element => {
 
@@ -327,6 +333,16 @@ class OrderDetails extends Component {
               Track Your Order Location
             </Text>
 
+            {this.state?.rider_name ? (
+              <TouchableOpacity
+                onPress={() => this.state.rider_contact && Linking.openURL('tel:' + this.state.rider_contact)}
+                style={{ marginBottom: 10 }}
+              >
+                <Text style={{ color: COLORS.black, ...FONTS.body4 }}>
+                  Delivery partner: {this.state.rider_name}{this.state.rider_contact ? ' (' + this.state.rider_contact + ')' : ''}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
             {this.state?.drop_tracking_url ? (
               <TouchableOpacity
                 onPress={() => Linking.openURL(this.state?.drop_tracking_url)}

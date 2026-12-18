@@ -1,4 +1,5 @@
 import React, { useState,useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 import { View, ImageBackground, Image, Text,
     StyleSheet,
     ScrollView,
@@ -51,13 +52,14 @@ const Home = ({ navigation, route, user, handler, shopDetailPageLoginDetails, sk
   const [sliderImages, setImages] = useState([]);
 
   const loadingShops = useRef(false);
+  const coordsRef = useRef(null); // last coords used to fetch shops (for silent refresh)
   const isMounted = useRef(true);
 
   useEffect(() => {
     console.log("Home Mounted",user);
     isMounted.current = true;
 
-    registerForNotifications();
+    const unsubscribeMessages = registerForNotifications();
     subscribeToNotificationTopic('allDevices');
 
     if (user !== '') {
@@ -93,10 +95,21 @@ const Home = ({ navigation, route, user, handler, shopDetailPageLoginDetails, sk
     const timer = setTimeout(() => setFocusedFirstTime(false), 1000);
 
     return () => {
+      unsubscribeMessages && unsubscribeMessages();
       clearTimeout(timer);
       isMounted.current = false;
     };
 
+  }, []);
+
+  // Shop status may change while the app is in background (push shown in tray only):
+  // refresh when the app returns to foreground and when this tab regains focus.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', st => {
+      if (st === 'active') refreshShopsRef.current();
+    });
+    const unsubFocus = navigation.addListener('focus', () => refreshShopsRef.current());
+    return () => { sub.remove(); unsubFocus(); };
   }, []);
 
   const getUserWishList = (phone) => {
@@ -154,6 +167,7 @@ const Home = ({ navigation, route, user, handler, shopDetailPageLoginDetails, sk
     phone);
     if (loadingShops.current) return;
     loadingShops.current = true;
+    coordsRef.current = { latitude, longitude };
 
     fetch('https://medwala.in/app_medwala/v1/getShopsForLocation.php', {
       method: 'post',
@@ -167,6 +181,7 @@ const Home = ({ navigation, route, user, handler, shopDetailPageLoginDetails, sk
     })
       .then(r => r.json())
       .then(json => {
+        loadingShops.current = false;
         if (json.response === 'Success') {
         
           setShopsFetched(json.shops_fetched);
@@ -184,8 +199,16 @@ const Home = ({ navigation, route, user, handler, shopDetailPageLoginDetails, sk
           }
         }
       })
-      .catch(e => console.log("error", e));
+      .catch(e => { loadingShops.current = false; console.log("error", e); });
   };
+
+  // Silently re-fetch the shop list (open/closed status) for the last used location
+  const refreshShops = () => {
+    const c = coordsRef.current;
+    if (c) getShopsForThisLocation(c.latitude, c.longitude);
+  };
+  const refreshShopsRef = useRef(refreshShops);
+  refreshShopsRef.current = refreshShops;
 
   const getShopsVisitedRecently = (phone) => {
     fetch('https://medwala.in/app_medwala/v1/getShopsForLocation.php?recent=1', {
@@ -378,10 +401,11 @@ const Home = ({ navigation, route, user, handler, shopDetailPageLoginDetails, sk
   // ------------- NOTIFS ----------------
 
   const registerForNotifications = () => {
-    messaging().onMessage(async remoteMessage => {
-      const { type } = remoteMessage.data;
+    return messaging().onMessage(async remoteMessage => {
+      const { type } = remoteMessage.data || {};
       console.log("Notification received:", remoteMessage);
-      // global.fetchNotification();
+      // Shop went live/closed -> refresh the list so the badge updates
+      refreshShopsRef.current();
       if (type) callRequiredApi(type);
     });
   };

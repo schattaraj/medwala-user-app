@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/xampp/htdocs && find . -iname \"*.sql\" -not -path \"*/vendor/*\" 2>/dev/null | head; grep -rn \"calculate_order\" /c/react-native/medwala --include=*.js -l --exclude-dir=node_modules | head; grep -rhn \"quotationrequest\\\\b\" /c/xampp/htdocs/app_medwala/app_medwala/v1/submitQuotationRequest.php | grep -i \"fields\\\\|insert\" | head -5)",
+      "Read(//c/xampp/htdocs/**)",
+      "Bash(grep -n 'submitQuotationRequest\\\\|fields *=\\\\|$fields' submitQuotationRequest.php)",
+      "Bash(cd /c/react-native && sed -n 62,92p com.medwalaindia.partner/screens/ConfirmedOrders.js; sed -n 346,372p medwala/screens/OrderDetails.js)",
+      "Read(//c/react-native/**)"
+    ]
+  }
+}
